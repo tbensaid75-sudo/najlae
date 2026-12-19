@@ -6,7 +6,7 @@ Lecteur IPTV pour Fire TV et Android TV (vos propres playlists M3U ou Xtream).
 
 Lien direct, toujours vers la dernière version :
 
-https://github.com/tbensaid75-sudo/najlae/releases/latest/download/Najlae.apk
+https://github.com/tbensaid75-sudo/najlae/raw/main/Najlae.apk
 
 Sur Fire TV : ouvrez l'application **Downloader**, tapez ce lien (ou le code court fourni), puis installez.
 
