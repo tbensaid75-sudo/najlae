@@ -1,5 +1,5 @@
 {
-  "version": "5.8",
+  "version": "5.9",
   "file": "Najlae.apk",
-  "notes": "Najlae KIDS (mode enfants avec choix de l'age), vrai drapeau du Maroc partout (rouge fonce, grande etoile verte), bouton Relancer Najlae, retour a l'accueil (appui long sur Retour ou menu)."
+  "notes": "Correction : le mode enfants ne bloque plus la Fire TV (tri des chaines rapide, en arriere-plan). Contient aussi tout le contenu de la 5.8 : Najlae KIDS, vrai drapeau du Maroc, bouton Relancer, retour a l'accueil."
 }
