@@ -1,5 +1,5 @@
 {
-  "version": "5.9",
+  "version": "6.2",
   "file": "Najlae.apk",
-  "notes": "Correction : le mode enfants ne bloque plus la Fire TV (tri des chaines rapide, en arriere-plan). Contient aussi tout le contenu de la 5.8 : Najlae KIDS, vrai drapeau du Maroc, bouton Relancer, retour a l'accueil."
+  "notes": "Tuiles des chaines plus grandes (Direct, Replay, Guide TV), interface traduite en anglais et en arabe (menus, sport, dates), Football : Gerer mes championnats (ajouter, enlever, classer), fiche film plus compacte, corrections de blocages."
 }
