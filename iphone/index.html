@@ -44,6 +44,8 @@ video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
   <div id="fM" class="hide">
     <label for="m3u">Lien de la liste M3U</label><input id="m3u" placeholder="http://…/get.php?…" autocapitalize="off" autocorrect="off">
   </div>
+  <label for="rel">Relais Cloudflare</label><input id="rel" autocapitalize="off" autocorrect="off" value="https://najlae-relais.tbensaid75-249.workers.dev">
+  <label for="key">Clé du relais</label><input id="key" type="password" autocapitalize="off" autocorrect="off">
   <p style="margin:12px 0 0"><button id="go">Charger les chaînes</button></p>
   <div id="msg"></div>
 </div>
@@ -63,11 +65,12 @@ video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
 {
 const $=i=>document.getElementById(i);
 let mode='x',chans=[];
+const R=u=>{const b=$('rel').value.trim().replace(/\/+$/,''),k=$('key').value.trim();return b&&k?`${b}/?k=${encodeURIComponent(k)}&u=${encodeURIComponent(u)}`:u};
 const msg=(t,c)=>{$('msg').className=c||'';$('msg').textContent=t};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setMode(m){mode=m;$('tX').classList.toggle('on',m=='x');$('tM').classList.toggle('on',m=='m');$('fX').classList.toggle('hide',m!='x');$('fM').classList.toggle('hide',m!='m')}
 $('tX').onclick=()=>setMode('x');$('tM').onclick=()=>setMode('m');
-try{const s=JSON.parse(localStorage.getItem('nj_ios')||'{}');['srv','usr','pwd','m3u'].forEach(k=>s[k]&&($(k).value=s[k]));if(s.mode)setMode(s.mode)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('nj_ios')||'{}');['srv','usr','pwd','m3u','rel','key'].forEach(k=>s[k]&&($(k).value=s[k]));if(s.mode)setMode(s.mode)}catch(e){}
 
 function parseM3U(t){const out=[];const L=t.split(/\r?\n/);let cur=null;
   for(const l of L){if(l.startsWith('#EXTINF')){cur={name:(l.split(',').pop()||'').trim(),logo:(l.match(/tvg-logo="([^"]*)"/)||[])[1]||'',group:(l.match(/group-title="([^"]*)"/)||[])[1]||''}}
@@ -76,17 +79,17 @@ function parseM3U(t){const out=[];const L=t.split(/\r?\n/);let cur=null;
 
 async function load(){
   const httpsPage=location.protocol=='https:';
-  try{localStorage.setItem('nj_ios',JSON.stringify({mode,srv:$('srv').value,usr:$('usr').value,pwd:$('pwd').value,m3u:$('m3u').value}))}catch(e){}
+  try{localStorage.setItem('nj_ios',JSON.stringify({mode,srv:$('srv').value,usr:$('usr').value,pwd:$('pwd').value,m3u:$('m3u').value,rel:$('rel').value,key:$('key').value}))}catch(e){}
   msg('Chargement…');
   let url,base;
   if(mode=='x'){base=$('srv').value.trim().replace(/\/+$/,'');const u=encodeURIComponent($('usr').value.trim()),p=encodeURIComponent($('pwd').value.trim());
     if(!base||!u||!p)return msg('Remplissez les trois cases.','bad');
     url=`${base}/player_api.php?username=${u}&password=${p}&action=get_live_streams`}
   else{url=$('m3u').value.trim();if(!url)return msg('Collez le lien de la liste.','bad')}
-  if(httpsPage&&url.startsWith('http:'))msg('Attention : votre serveur est en « http ». Safari risque de le bloquer depuis cette page sécurisée. On essaie quand même…');
+  if(!$('key').value.trim()&&httpsPage&&url.startsWith('http:'))msg('Attention : votre serveur est en « http ». Safari risque de le bloquer depuis cette page sécurisée. On essaie quand même…');
   let txt;
-  try{const r=await fetch(url);if(!r.ok)throw new Error('code '+r.status);txt=await r.text()}
-  catch(e){return msg('❌ Impossible de lire la liste depuis le navigateur.\nCause probable : le serveur IPTV refuse les pages web (sécurité « CORS »)'+(url.startsWith('http:')&&httpsPage?' ou il est en « http »':'')+'.\nC\'est corrigeable plus tard avec un petit relais sur Cloudflare.\nDétail : '+e.message,'bad')}
+  try{const r=await fetch(R(url));if(!r.ok)throw new Error('code '+r.status);txt=await r.text()}
+  catch(e){return msg(($('key').value.trim()?'❌ Le relais n\'a pas pu lire la liste. Vérifiez qu\'il est installé sur Cloudflare et que la clé est la même.\n':'')+'❌ Impossible de lire la liste depuis le navigateur.\nCause probable : le serveur IPTV refuse les pages web (sécurité « CORS »)'+(url.startsWith('http:')&&httpsPage?' ou il est en « http »':'')+'.\nC\'est corrigeable plus tard avec un petit relais sur Cloudflare.\nDétail : '+e.message,'bad')}
   if(mode=='x'){let j;try{j=JSON.parse(txt)}catch(e){return msg('❌ Réponse du serveur incompréhensible (identifiants faux ?).','bad')}
     const u=encodeURIComponent($('usr').value.trim()),p=encodeURIComponent($('pwd').value.trim());
     chans=(Array.isArray(j)?j:[]).map(c=>({name:c.name,logo:c.stream_icon||'',group:'',url:`${base}/live/${u}/${p}/${c.stream_id}.m3u8`}))}
@@ -98,10 +101,10 @@ async function load(){
 function draw(q){q=q.toLowerCase();const r=(q?chans.filter(c=>c.name.toLowerCase().includes(q)):chans).slice(0,200);
   $('list').innerHTML=r.map((c,i)=>`<div class="ch" data-i="${chans.indexOf(c)}">${c.logo?`<img src="${esc(c.logo)}" alt="" onerror="this.style.visibility='hidden'">`:''}<div>${esc(c.name)}${c.group?`<small>${esc(c.group)}</small>`:''}</div></div>`).join('')}
 
-function play(c){const v=$('v');$('pl').classList.remove('hide');$('now').textContent=c.name;$('pmsg').textContent='Lecture en cours de lancement…';$('pmsg').className='';
-  v.src=c.url;v.play().catch(()=>{});scrollTo({top:$('pl').offsetTop-10,behavior:'smooth'})}
+function play(c){c0=c.url;const v=$('v');$('pl').classList.remove('hide');$('now').textContent=c.name;$('pmsg').textContent='Lecture en cours de lancement…';$('pmsg').className='';
+  v.src=R(c.url);v.play().catch(()=>{});scrollTo({top:$('pl').offsetTop-10,behavior:'smooth'})}
 $('v').addEventListener('playing',()=>{$('pmsg').textContent='✅ Ça marche !';$('pmsg').className='ok'});
-$('v').addEventListener('error',()=>{const http=$('v').src.startsWith('http:')&&location.protocol=='https:';$('pmsg').textContent='❌ Cette chaîne ne se lit pas ici.'+(http?' Le flux est en « http », bloqué par Safari depuis une page sécurisée.':' Format non accepté par Safari.');$('pmsg').className='bad'});
+let c0='';$('v').addEventListener('error',()=>{const http=!$('key').value.trim()&&c0.startsWith('http:')&&location.protocol=='https:';$('pmsg').textContent='❌ Cette chaîne ne se lit pas ici.'+(http?' Le flux est en « http », bloqué par Safari depuis une page sécurisée.':' Format non accepté par Safari.');$('pmsg').className='bad'});
 $('list').addEventListener('click',e=>{const d=e.target.closest('.ch');if(d)play(chans[+d.dataset.i])});
 $('q').addEventListener('input',e=>draw(e.target.value));
 $('go').onclick=load;
