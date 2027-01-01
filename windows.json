@@ -1,5 +1,5 @@
 {
-  "version": "2.6.1",
+  "version": "2.6.2",
   "url": "https://raw.githubusercontent.com/tbensaid75-sudo/najlae/windows/Najlae_Setup.exe",
-  "notes": "Nouvelle page Football : championnats en tuiles, En direct, Joueurs marocains, fiche du match et des joueurs."
+  "notes": "Football : la tuile En direct est toujours visible, avec le prochain match quand aucun n'est en cours."
 }

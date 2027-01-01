@@ -1,5 +1,5 @@
 {
-  "version": "6.5",
+  "version": "6.63",
   "file": "Najlae.apk",
-  "notes": "Nouvel accueil (skins Salon, Panneau et Classique), plusieurs abonnements et changement de liste en un clic, Multi-View avec un abonnement par ecran, Formule 1 et sport par discipline, tuiles qui s'elargissent avec le resume, titres plus propres, fenetres et themes clairs corriges, import de la sauvegarde Windows, corrections."
+  "notes": "Nouvelle page Football : tuiles En direct (toujours visible), Joueurs marocains et championnats, avec la liste des matchs ; fiche du match avec forme du moment ; joueurs et remplacants cliquables avec leur fiche ; bouton Lecture/Pause = Reglages ; texte des fenetres qui ne depasse plus du cadre."
 }
