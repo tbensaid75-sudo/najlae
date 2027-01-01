@@ -1,5 +1,5 @@
 {
-  "version": "6.63",
+  "version": "6.64",
   "file": "Najlae.apk",
-  "notes": "Nouvelle page Football : tuiles En direct (toujours visible), Joueurs marocains et championnats, avec la liste des matchs ; fiche du match avec forme du moment ; joueurs et remplacants cliquables avec leur fiche ; bouton Lecture/Pause = Reglages ; texte des fenetres qui ne depasse plus du cadre."
+  "notes": "Fiche du joueur avec une grande photo bien visible. Nouvelle page Football : tuiles En direct (toujours visible), Joueurs marocains et championnats, avec la liste des matchs ; fiche du match avec forme du moment ; joueurs et remplacants cliquables avec leur fiche ; bouton Lecture/Pause = Reglages ; texte des fenetres qui ne depasse plus du cadre."
 }
